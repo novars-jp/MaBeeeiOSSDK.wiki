@@ -41,20 +41,20 @@ class func instance() -> MaBeeeApp!
 
 ---
 
-### finalize
+### finalizeApp
 
 MaBeeeAppのインスタンスのリソースの解放を行ないます。
 
 #### Objective-C
 
 ```objc
-- (void)finalize;
+- (void)finalizeApp;
 ```
 
 #### Swift
 
 ```swift
-func finalize()
+func finalizeApp()
 ```
 
 - 通常使いません。
@@ -86,7 +86,13 @@ func centralManagerState() -> CBCentralManagerState
 
 ## MaBeeeのスキャン
 
+### startScan
 
+### - (void)stopScan;
+- (BOOL)isScanning;
+
+
+typedef void (^MaBeeeScanHandler)(NSArray<MaBeeeDevice *> *devices);
 
 ## 通知の設定
 
