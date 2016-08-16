@@ -8,29 +8,7 @@
 - Objective-C, Swiftどちらからでも使用できます。ライブラリ本体はObjective-Cで書かれています。
 
 
-## ライブラリのインポート
-
-### フレームワークの追加
-
-- 最も簡単な方法は、MaBeee.frameworkをプロジェクトのEmbedded Binariesにドラッグドロップして追加することです。
-  - **TODO Xcodeの画像**
-- 一般的なFrameworkの追加方法と同じです。Framework Search Pathsを指定して別ディレクトリに置いたりすることも可能です。
-
-### インポート
-
-MaBeeeSDKを使用するファイルで以下のように記述してください。
-
-#### Objective-C
-
-```objc:
-@import MaBeeeSDK;
-```
-
-#### Swift
-
-```swift
-import MaBeeeSDK
-```
+[ライブラリのインポート](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88)
 
 ## MaBeeeAppクラス
 
