@@ -31,3 +31,15 @@ MaBeeeSDKを使用するファイルで以下のように記述してくださ�
 ```swift
 import MaBeeeSDK
 ```
+
+## MaBeeeAppクラス
+
+- MaBeeeAppクラスはシングルトンです、BluetoothおよびMaBeeeデバイスを管理します。
+
+
+
+
+
+
+
+
