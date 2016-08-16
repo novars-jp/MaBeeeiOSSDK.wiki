@@ -9,7 +9,7 @@ MaBeeeDeviceクラスはMaBeeeそのものを扱うためのクラスです。
 [MaBeeeApp](../MaBeeeApp/)のdevicesから取得してください。
 
 
-## MaBeeeのプロパティの取得
+## MaBeeeのプロパティ
 
 - MaBeeeのデバイスの情報をプロパティとして持ちます。
 - Objective-CからもSwiftからも、maBeeeDevice.identifierなどの形で取得できます。
@@ -179,10 +179,11 @@ var state: MaBeeeDeviceState { get }
 - 値の詳細については[MaBeeeDeviceState](#mabeeedevicestate)を参照してください。
 - 基本的には[CBPeripheral/state](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBPeripheral_Class/#//apple_ref/occ/instp/CBPeripheral/state)と同じ内容ですが、接続後のMaBeee固有の処理の時間がConnectingに含まれます。
 
-
-## MaBeeeのプロパティの設定
+---
 
 ### pwmDuty
+
+MaBeeeの出力の値です。
 
 #### Objective-C
 
@@ -196,11 +197,22 @@ var state: MaBeeeDeviceState { get }
 var pwmDuty: Int32
 ```
 
+- 初期値0です。切断すると自動的に0になります。
+- 設定した値がMaBeeeに設定されます。
+- MaBeeeからの取得は行ないません。設定した値が取得できます。
 
 
 ## プロパティの更新要求
 
+- 接続中に状態が変わるプロパティについては、更新要求を投げる仕様となっています。
+- 更新結果はプロパティの値に反映されます。
+- 更新されたかどうかは、タイムスタンプで判断するか、Notificationで受け取ることができます。
+
+---
+
 ### updateRssi
+
+rssiの値を非同期に更新します。
 
 #### Objective-C
 
@@ -214,8 +226,15 @@ var pwmDuty: Int32
 func updateRssi()
 ```
 
+- rssiの値が非同期に更新されます。
+- rssiUpdatedAtのタイムスタンプも同時に更新されます。
+- MaBeeeDeviceRssiDidUpdateNotificationで更新通知を受け取ることができます。
+
+---
 
 ### updateBatteryVoltage
+
+batteryVoltageの値を非同期に更新します。
 
 #### Objective-C
 
@@ -228,6 +247,10 @@ func updateRssi()
 ```swift
 func updateBatteryVoltage()
 ```
+
+- batteryVoltageの値が非同期に更新されます。
+- batteryVoltageUpdatedAtのタイムスタンプも同時に更新されます。
+- MaBeeeDeviceBatteryVoltageDidUpdateNotificationで更新通知を受け取ることができます。
 
 
 ## MaBeeeDeviceState
