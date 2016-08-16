@@ -139,7 +139,7 @@ MaBeeeにセットされている単４電池の電圧です。
 var batteryVoltage: Float { get }
 ```
 
-- 初期値は0になります。
+- 初期値は0です。
 - [updateBatteryVoltage](#updatebatteryvoltage)関数で更新する必要があります。
 
 ---
@@ -147,6 +147,8 @@ var batteryVoltage: Float { get }
 ### batteryVoltageUpdatedAt
 
 現在のbatteryVoltageの値が設定された時間です。
+
+#### Objective-C
 
 ```objc
 @property (readonly, nonatomic) NSDate *batteryVoltageUpdatedAt;
