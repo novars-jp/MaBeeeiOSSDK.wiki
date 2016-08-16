@@ -78,7 +78,7 @@ MaBeeeの接続状態です。
 @property (readonly, nonatomic) MaBeeeDeviceState state;
 ```
 
-[MaBeeeDeviceState](#MaBeeeDeviceState)
+詳細については[MaBeeeDeviceState](#mabeeedevicestate)を参照してください。
 
 
 ## プロパティの更新要求
