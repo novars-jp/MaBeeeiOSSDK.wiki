@@ -241,7 +241,7 @@ batteryVoltageの値を非同期に更新します。
 #### Objective-C
 
 ```objc
-- (void)updateBatteryVoltage
+- (void)updateBatteryVoltage;
 ```
 
 #### Swift
