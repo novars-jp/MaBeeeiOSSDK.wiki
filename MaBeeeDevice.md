@@ -1,9 +1,6 @@
 ## 概要
 
-MaBeeeDeviceクラスはMaBeeeそのものを扱うためのクラスで、以下の機能を提供します。
-- MaBeeeの情報の取得
-- MaBeeeの情報の更新要求
-- MaBeeeの出力の設定
+MaBeeeDeviceクラスはMaBeeeそのものを扱うためのクラスです。
 
 
 ## インスタンスの取得
@@ -14,21 +11,34 @@ MaBeeeDeviceクラスはMaBeeeそのものを扱うためのクラスで、以�
 
 ## MaBeeeの情報の取得
 
-MaBeeeのデバイスの情報をプロパティとして持ちます。
+- MaBeeeのデバイスの情報をプロパティとして持ちます。
+- Objective-CからもSwiftからも、maBeeeDevice.identifierなどの形で取得できます。
+- pwmDutyのみ設定可能です。それ以外は読み込みのみ可能です。
 
 
 ### identifier
 
-デバイスのIDです。
+MaBeeeSDKにおける、デバイスのIDです。
+
+```objc
+@property (readonly, nonatomic) NSUInteger identifier;
+```
+
+- アプリの起動ごとに番号が変わります。
+- スキャンで発見したMaBeeeのperipheralIdに連番を振ったものです。
+- 同じperipheralIdであれば同じ値になります。
 
 
 ### peripheralId
 
-CoreBluetoothの[CBPeripheral/identifier](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBPeripheral_Class/#//apple_ref/occ/instp/CBPeripheral/identifier)の値です。
+CoreBluetoothの[CBPeripheral/identifier](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBPeripheral_Class/#//apple_ref/occ/instp/CBPeripheral/identifier)を文字列化した値です。
 
 ```objc
 @property (readonly, nonatomic, strong) NSString *peripheralId;
 ```
+
+- CBPeripheral.identifier.UUIDStringを返しています。
+- 詳細はCoreBluetoothのドキュメント等を参照してください。
 
 
 ### name
@@ -39,6 +49,10 @@ MaBeeeデバイスの名前です。
 @property (readonly, nonatomic, strong) NSString *name;
 ```
 
+- スキャンでヒットする名前です。
+- MaBeeeユーザが変更可能です。ただし現在はSDKからの変更はできません。
+- 接続中に変更された場合、実際のデバイスに記憶されているものと異なる場合があります。
+
 
 ### rssi
 
@@ -48,8 +62,14 @@ RSSIです。
 @property (readonly, nonatomic) int rssi;
 ```
 
+- 電波の受信感度です。
+- スキャン中は自動更新されます。
+- スキャンしていない場合、接続中のデバイスのRSSIは[updateRssi](#updaterssi)関数で更新する必要があります。
+
 
 ### rssiUpdatedAt
+
+現在のrssiが設定された時間です。
 
 ```objc
 @property (readonly, nonatomic) NSDate *rssiUpdatedAt;
@@ -58,17 +78,22 @@ RSSIです。
 
 ### batteryVoltage
 
+MaBeeeにセットされている単４電池の電圧です。
+
 ```objc
 @property (readonly, nonatomic) float batteryVoltage;
 ```
 
+- 
+
 
 ### batteryVoltageUpdatedAt
+
+現在のbatteryVoltageの値が設定された時間です。
 
 ```objc
 @property (readonly, nonatomic) NSDate *batteryVoltageUpdatedAt;
 ```
-
 
 ### state
 
@@ -78,7 +103,8 @@ MaBeeeの接続状態です。
 @property (readonly, nonatomic) MaBeeeDeviceState state;
 ```
 
-詳細については[MaBeeeDeviceState](#mabeeedevicestate)を参照してください。
+- 値の詳細については[MaBeeeDeviceState](#mabeeedevicestate)を参照してください。
+- 基本的には[CBPeripheral/state](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBPeripheral_Class/#//apple_ref/occ/instp/CBPeripheral/state)と同じ内容ですが、接続後のMaBeee固有の処理の時間がConnectingに含まれます。
 
 
 ## プロパティの更新要求
@@ -86,6 +112,7 @@ MaBeeeの接続状態です。
 ### updateRssi
 
 ### updateBatteryVoltage
+
 
 ## MaBeeeDeviceState
 
