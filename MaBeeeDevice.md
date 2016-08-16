@@ -9,7 +9,7 @@ MaBeeeDeviceクラスはMaBeeeそのものを扱うためのクラスです。
 [MaBeeeApp](../MaBeeeApp/)のdevicesから取得してください。
 
 
-## MaBeeeの情報の取得
+## MaBeeeのプロパティの取得
 
 - MaBeeeのデバイスの情報をプロパティとして持ちます。
 - Objective-CからもSwiftからも、maBeeeDevice.identifierなどの形で取得できます。
@@ -96,7 +96,7 @@ RSSIです。
 #### Swift
 
 ```swift
-var rssi: Int32
+var rssi: Int32 { get }
 ```
 
 - 電波の受信感度です。
@@ -118,7 +118,7 @@ var rssi: Int32
 #### Swift
 
 ```swift
-var rssiUpdatedAt: NSDate!
+var rssiUpdatedAt: NSDate! { get }
 ```
 
 ---
@@ -136,7 +136,7 @@ MaBeeeにセットされている単４電池の電圧です。
 #### Swift
 
 ```swift
-var batteryVoltage: Float
+var batteryVoltage: Float { get }
 ```
 
 - 初期値は0になります。
@@ -155,7 +155,7 @@ var batteryVoltage: Float
 #### Swift
 
 ```swift
-var batteryVoltageUpdatedAt: NSDate!
+var batteryVoltageUpdatedAt: NSDate! { get }
 ```
 
 ---
@@ -173,11 +173,29 @@ MaBeeeの接続状態です。
 #### Swift
 
 ```swift
-var state: MaBeeeDeviceState
+var state: MaBeeeDeviceState { get }
 ```
 
 - 値の詳細については[MaBeeeDeviceState](#mabeeedevicestate)を参照してください。
 - 基本的には[CBPeripheral/state](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBPeripheral_Class/#//apple_ref/occ/instp/CBPeripheral/state)と同じ内容ですが、接続後のMaBeee固有の処理の時間がConnectingに含まれます。
+
+
+## MaBeeeのプロパティの設定
+
+### pwmDuty
+
+#### Objective-C
+
+```objc
+@property (nonatomic) int pwmDuty;
+```
+
+#### Swift
+
+```swift
+var pwmDuty: Int32
+```
+
 
 
 ## プロパティの更新要求
