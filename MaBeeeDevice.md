@@ -20,8 +20,16 @@ MaBeeeDeviceクラスはMaBeeeそのものを扱うためのクラスです。
 
 MaBeeeSDKにおける、デバイスのIDです。
 
+#### Objective-C
+
 ```objc
 @property (readonly, nonatomic) NSUInteger identifier;
+```
+
+#### Swift
+
+```swift
+var identifier: UInt { get }
 ```
 
 - アプリの起動ごとに番号が変わります。
@@ -33,8 +41,16 @@ MaBeeeSDKにおける、デバイスのIDです。
 
 CoreBluetoothの[CBPeripheral/identifier](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBPeripheral_Class/#//apple_ref/occ/instp/CBPeripheral/identifier)を文字列化した値です。
 
+#### Objective-C
+
 ```objc
 @property (readonly, nonatomic, strong) NSString *peripheralId;
+```
+
+#### Swift
+
+```swift
+var peripheralId: String! { get }
 ```
 
 - CBPeripheral.identifier.UUIDStringを返しています。
@@ -45,8 +61,16 @@ CoreBluetoothの[CBPeripheral/identifier](https://developer.apple.com/library/io
 
 MaBeeeデバイスの名前です。
 
+#### Objective-C
+
 ```objc
 @property (readonly, nonatomic, strong) NSString *name;
+```
+
+#### Swift
+
+```swift
+var name: String! { get }
 ```
 
 - スキャンでヒットする名前です。
@@ -58,8 +82,17 @@ MaBeeeデバイスの名前です。
 
 RSSIです。
 
+
+#### Objective-C
+
 ```objc
 @property (readonly, nonatomic) int rssi;
+```
+
+#### Swift
+
+```swift
+var rssi: Int32
 ```
 
 - 電波の受信感度です。
@@ -71,8 +104,16 @@ RSSIです。
 
 現在のrssiが設定された時間です。
 
+#### Objective-C
+
 ```objc
 @property (readonly, nonatomic) NSDate *rssiUpdatedAt;
+```
+
+#### Swift
+
+```swift
+var rssiUpdatedAt: NSDate!
 ```
 
 
@@ -80,8 +121,16 @@ RSSIです。
 
 MaBeeeにセットされている単４電池の電圧です。
 
+#### Objective-C
+
 ```objc
 @property (readonly, nonatomic) float batteryVoltage;
+```
+
+#### Swift
+
+```swift
+var batteryVoltage: Float
 ```
 
 - 初期値は0になります。
@@ -96,12 +145,26 @@ MaBeeeにセットされている単４電池の電圧です。
 @property (readonly, nonatomic) NSDate *batteryVoltageUpdatedAt;
 ```
 
+#### Swift
+
+```swift
+var batteryVoltageUpdatedAt: NSDate!
+```
+
 ### state
 
 MaBeeeの接続状態です。
 
+#### Objective-C
+
 ```
 @property (readonly, nonatomic) MaBeeeDeviceState state;
+```
+
+#### Swift
+
+```swift
+var state: MaBeeeDeviceState
 ```
 
 - 値の詳細については[MaBeeeDeviceState](#mabeeedevicestate)を参照してください。
@@ -132,6 +195,8 @@ func updateRssi()
 ```objc
 - (void)updateBatteryVoltage
 ```
+
+#### Swift
 
 ```swift
 func updateBatteryVoltage()
@@ -169,4 +234,3 @@ enum MaBeeeDeviceState : Int {
 
 #### MaBeeeDeviceStateConnected, Connected
 - 接続している状態です。
-
