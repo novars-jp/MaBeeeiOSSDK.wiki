@@ -15,6 +15,7 @@ MaBeeeDeviceクラスはMaBeeeそのものを扱うためのクラスです。
 - Objective-CからもSwiftからも、maBeeeDevice.identifierなどの形で取得できます。
 - pwmDutyのみ設定可能です。それ以外は読み込みのみ可能です。
 
+---
 
 ### identifier
 
@@ -36,6 +37,7 @@ var identifier: UInt { get }
 - スキャンで発見したMaBeeeのperipheralIdに連番を振ったものです。
 - 同じperipheralIdであれば同じ値になります。
 
+---
 
 ### peripheralId
 
@@ -56,6 +58,7 @@ var peripheralId: String! { get }
 - CBPeripheral.identifier.UUIDStringを返しています。
 - 詳細はCoreBluetoothのドキュメント等を参照してください。
 
+---
 
 ### name
 
@@ -77,6 +80,7 @@ var name: String! { get }
 - MaBeeeユーザが変更可能です。ただし現在はSDKからの変更はできません。
 - 接続中に変更された場合、実際のデバイスに記憶されているものと異なる場合があります。
 
+---
 
 ### rssi
 
@@ -99,6 +103,7 @@ var rssi: Int32
 - スキャン中は自動更新されます。
 - スキャンしていない場合、接続中のデバイスのRSSIは[updateRssi](#updaterssi)関数で更新する必要があります。
 
+---
 
 ### rssiUpdatedAt
 
@@ -116,6 +121,7 @@ var rssi: Int32
 var rssiUpdatedAt: NSDate!
 ```
 
+---
 
 ### batteryVoltage
 
@@ -136,6 +142,7 @@ var batteryVoltage: Float
 - 初期値は0になります。
 - [updateBatteryVoltage](#updatebatteryvoltage)関数で更新する必要があります。
 
+---
 
 ### batteryVoltageUpdatedAt
 
@@ -150,6 +157,8 @@ var batteryVoltage: Float
 ```swift
 var batteryVoltageUpdatedAt: NSDate!
 ```
+
+---
 
 ### state
 
