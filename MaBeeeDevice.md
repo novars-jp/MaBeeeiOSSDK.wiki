@@ -84,7 +84,8 @@ MaBeeeにセットされている単４電池の電圧です。
 @property (readonly, nonatomic) float batteryVoltage;
 ```
 
-- 
+- 初期値は0になります。
+- [updateBatteryVoltage](#updatebatteryvoltage)関数で更新する必要があります。
 
 
 ### batteryVoltageUpdatedAt
@@ -111,7 +112,30 @@ MaBeeeの接続状態です。
 
 ### updateRssi
 
+#### Objective-C
+
+```objc
+- (void)updateRssi;
+```
+
+#### Swift
+
+```swift
+func updateRssi()
+```
+
+
 ### updateBatteryVoltage
+
+#### Objective-C
+
+```objc
+- (void)updateBatteryVoltage
+```
+
+```swift
+func updateBatteryVoltage()
+```
 
 
 ## MaBeeeDeviceState
