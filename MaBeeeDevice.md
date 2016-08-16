@@ -72,9 +72,13 @@ RSSIです。
 
 ### state
 
+MaBeeeの接続状態です。
+
 ```
 @property (readonly, nonatomic) MaBeeeDeviceState state;
 ```
+
+[MaBeeeDeviceState](#MaBeeeDeviceState)
 
 
 ## プロパティの更新要求
@@ -105,11 +109,13 @@ enum MaBeeeDeviceState : Int {
 }
 ```
 
-- MaBeeeDeviceStateDisconnected, Disconnected
-  - 接続していない状態です。
-- MaBeeeDeviceStateConnecting, Connecting
-  - 接続しようとしている状態です。
-  - 接続が一時的に切断して、再接続をしようとしている状態です。
-- MaBeeeDeviceStateConnected, Connected
-  - 接続している状態です。
+#### MaBeeeDeviceStateDisconnected, Disconnected
+- 接続していない状態です。
+
+#### MaBeeeDeviceStateConnecting, Connecting
+- 接続しようとしている状態です。
+- 接続が一時的に切断して、再接続をしようとしている状態です。
+
+#### MaBeeeDeviceStateConnected, Connected
+- 接続している状態です。
 
