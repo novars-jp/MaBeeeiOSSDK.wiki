@@ -9,7 +9,7 @@ MaBeeeAppクラスはこのSDKの中心となるクラスです。
 
 ---
 
-- インスタンスの取得
+- [インスタンスの取得](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
 - iOSデバイスのBluetoothの状態取得
 - MaBeeeのスキャン
 - MaBeeeへの接続
