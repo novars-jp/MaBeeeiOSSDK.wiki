@@ -1,10 +1,10 @@
 - [概要](#%E6%A6%82%E8%A6%81)
 - [インスタンスの取得](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
 - [iOSデバイスのBluetoothの状態取得](#ios%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%81%AEbluetooth%E3%81%AE%E7%8A%B6%E6%85%8B%E5%8F%96%E5%BE%97)
-- MaBeeeのスキャン
-- MaBeeeへの接続
-- デバイスの取得
-- 通知の設定
+- [MaBeeeDeviceのスキャン]()
+- [MaBeeeDeviceへの接続]()
+- [MaBeeeDeviceの取得]()
+- [通知の設定](#%E9%80%9A%E7%9F%A5%E3%81%AE%E8%A8%AD%E5%AE%9A)
 
 
 ## 概要
@@ -32,7 +32,7 @@ MaBeeeAppのシングルトンのインスタンスを取得します。
 #### Swift
 
 ```swift
-class func instance() -> MaBeeeApp!
+public class func instance() -> MaBeeeApp!
 ```
 
 - 初回呼び出し時には生成も行ないます。
@@ -54,7 +54,7 @@ MaBeeeAppのインスタンスのリソースの解放を行ないます。
 #### Swift
 
 ```swift
-func finalizeApp()
+public func finalizeApp()
 ```
 
 - 通常使いません。
@@ -76,7 +76,7 @@ func finalizeApp()
 #### Swift
 
 ```swift
-func centralManagerState() -> CBCentralManagerState
+public func centralManagerState() -> CBCentralManagerState
 ```
 
 - 値の詳細は[こちら](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBCentralManager_Class/#//apple_ref/swift/enum/c:@E@CBCentralManagerState)を参照してください。
@@ -84,7 +84,7 @@ func centralManagerState() -> CBCentralManagerState
 - この値が変更された場合、例えばユーザがBluetoothをオフにした場合などは、MaBeeeCentralManagerDidUpdateNotificationが通知されます。
 
 
-## MaBeeeのスキャン
+## MaBeeeDeviceのスキャン
 
 ### startScan
 
@@ -99,7 +99,7 @@ func centralManagerState() -> CBCentralManagerState
 #### Swift
 
 ```swift
-func startScan(scanHandler: MaBeeeScanHandler!)
+public func startScan(scanHandler: MaBeeeScanHandler!)
 ```
 
 - scanHandler
@@ -123,7 +123,7 @@ typedef void (^MaBeeeScanHandler)(NSArray<MaBeeeDevice *> *devices);
 #### Swift
 
 ```swift
-([MaBeeeDevice]!) -> Void
+public typealias MaBeeeScanHandler = ([MaBeeeDevice]!) -> Void
 ```
 
 - [startScan](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp/_edit#startscan)の引数のハンドラの型です。
@@ -143,7 +143,7 @@ typedef void (^MaBeeeScanHandler)(NSArray<MaBeeeDevice *> *devices);
 #### Swift
 
 ```swift
-func stopScan()
+public func stopScan()
 ```
 
 ---
@@ -161,11 +161,98 @@ func stopScan()
 #### Swift
 
 ```swift
-func isScanning() -> Bool
+public func isScanning() -> Bool
 ```
 
 - スキャン中の場合はYES/ture, スキャンしていない場合はNO/falseを返します。
 
+
+## MaBeeeDeviceの取得
+
+### devices
+
+MaBeeeAppが管理するMaBeeeDeviceの配列を返します。
+
+#### Objective-C
+
+```objc
+- (NSArray<MaBeeeDevice *> *)devices;
+```
+
+#### Swift
+
+```swift
+public func devices() -> [MaBeeeDevice]!
+```
+
+- スキャン時はスキャンで発見したMaBeeeDeviceオブジェクトも含まれます。
+- スキャンしていない時は、接続あるいは接続しようとしているMaBeeeDeviceオブジェクトのみとなります。
+
+---
+
+### deviceWithIdentifier
+
+デバイスのIDに対するデバイスを返します。
+
+#### Objective-C
+
+```objc
+- (MaBeeeDevice *)deviceWithIdentifier:(NSUInteger)identifier;
+```
+
+#### Swift
+
+```
+public func deviceWithIdentifier(identifier: UInt) -> MaBeeeDevice!
+```
+
+- 存在しない場合はnilを返します。
+
+
+## MaBeeeへの接続
+
+### connect
+
+MaBeeeDeviceに接続します。
+
+#### Objective-C
+
+```objc
+- (void)connect:(MaBeeeDevice *)device;
+```
+
+#### Swift
+
+```swift
+public func connect(device: MaBeeeDevice!)
+```
+
+- 引数
+  - device
+    - 接続するMaBeeeDeviceオブジェクト
+
+---
+
+### disconnect
+
+MaBeeeDeviceを切断します。
+
+#### Objective-C
+
+```objc
+- (void)disconnect:(MaBeeeDevice *)device;
+```
+
+#### Swift
+
+```swift
+public func disconnect(device: MaBeeeDevice!)
+```
+
+- 引数
+  - device
+    - 切断するMaBeeeDevice
+- この関数で切断したMaBeeeDeviceを再取得するには、スキャンする必要があります。
 
 ## 通知の設定
 
@@ -181,7 +268,7 @@ MaBeeeAppからの通知を受け取るオブジェクトとセレクタを追�
 
 #### Swift
 ```swift
-func addObserver(observer: AnyObject!, selector: Selector)
+public func addObserver(observer: AnyObject!, selector: Selector)
 ```
 
 - 引数
@@ -206,7 +293,7 @@ MaBeeeAppの通知を受け取るオブジェクトを削除します。
 #### Swift
 
 ```swift
-func removeObserver(observer: AnyObject!)
+public func removeObserver(observer: AnyObject!)
 ```
 
 - 引数
@@ -311,10 +398,3 @@ public let MaBeeeDeviceBatteryVoltageDidUpdateNotification: String
 ```
 
 - userInfoの"MaBeeeDeviceIdentifier"というキーで、BatteryVoltageが更新されたMaBeeeDeviceのidentifierが格納されています。
-
-
-## デバイスの取得
-
-
-
-## 接続
