@@ -231,6 +231,8 @@ extern NSString *MaBeeeCentralManagerDidUpdateNotification;
 public let MaBeeeCentralManagerDidUpdateNotification: String
 ```
 
+- userInfoに"CBCentralMangaerState"というキーで、変更後の値が格納されています。
+
 ---
 
 ### MaBeeeDeviceDidConnectNotification
@@ -243,20 +245,72 @@ MaBeeeへの接続が完了したときの通知です。
 extern NSString *MaBeeeDeviceDidConnectNotification;
 ```
 
+#### Swift
 
-extern NSString *MaBeeeDeviceDidDisconnectNotification;
-extern NSString *MaBeeeDeviceRssiDidUpdateNotification;
-extern NSString *MaBeeeDeviceBatteryVoltageDidUpdateNotification;
-
-
-
-// Notifications
-
+```swift
 public let MaBeeeDeviceDidConnectNotification: String
-public let MaBeeeDeviceDidDisconnectNotification: String
-public let MaBeeeDeviceRssiDidUpdateNotification: String
-public let MaBeeeDeviceBatteryVoltageDidUpdateNotification: String
+```
 
+- userInfoに"MaBeeeDeviceIdentifier"というキーで、接続が完了したMaBeeeDeviceのidentifierが格納されています。
+
+---
+
+### MaBeeeDeviceDidDisconnectNotification
+
+MaBeeeとの接続が解除されたときの通知です。
+
+#### Objective-C
+
+```objc
+extern NSString *MaBeeeDeviceDidDisconnectNotification;
+```
+
+#### Swift
+
+```swift
+public let MaBeeeDeviceDidDisconnectNotification: String
+```
+
+- userInfoに"MaBeeeDeviceIdentifier"というキーで、接続が解除されたしたMaBeeeDeviceのidentifierが格納されています。
+
+---
+
+### MaBeeeDeviceRssiDidUpdateNotification
+
+RSSIが更新されたときの通知です。
+
+#### Objective-C
+
+```objc
+extern NSString *MaBeeeDeviceRssiDidUpdateNotification;
+```
+
+#### Swift
+
+```swift
+public let MaBeeeDeviceRssiDidUpdateNotification: String
+```
+
+- userInfoに"MaBeeeDeviceIdentifier"というキーで、RSSIが更新されたMaBeeeDeviceのidentifierが格納されています。
+
+---
+
+### MaBeeeDeviceBatteryVoltageDidUpdateNotification
+
+BatteryVoltageが更新されたときの通知です。
+
+#### Objective-C
+
+```objc
+extern NSString *MaBeeeDeviceBatteryVoltageDidUpdateNotification;
+```
+
+#### Swift
+```swift
+public let MaBeeeDeviceBatteryVoltageDidUpdateNotification: String
+```
+
+- userInfoの"MaBeeeDeviceIdentifier"というキーで、BatteryVoltageが更新されたMaBeeeDeviceのidentifierが格納されています。
 
 
 ## デバイスの取得
