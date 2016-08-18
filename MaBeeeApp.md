@@ -16,6 +16,7 @@ MaBeeeAppクラスはこのSDKの中心となるクラスです。
 - MaBeeeDeviceオブジェクトの生成・管理
 - MaBeeeDeviceおよびBluetoothの状態などの通知
 
+---
 
 ## インスタンスの取得
 
@@ -60,6 +61,7 @@ public func finalizeApp()
 - 通常使いません。
 - 今後消す予定です。
 
+---
 
 ## iOSデバイスのBluetoothの状態取得
 
@@ -83,6 +85,7 @@ public func centralManagerState() -> CBCentralManagerState
 - この値により、iOSデバイスのBluetoothの状態が取得できます。
 - この値が変更された場合、例えばユーザがBluetoothをオフにした場合などは、MaBeeeCentralManagerDidUpdateNotificationが通知されます。
 
+---
 
 ## MaBeeeDeviceのスキャン
 
@@ -166,6 +169,7 @@ public func isScanning() -> Bool
 
 - スキャン中の場合はYES/ture, スキャンしていない場合はNO/falseを返します。
 
+---
 
 ## MaBeeeDeviceの取得
 
@@ -208,6 +212,7 @@ public func deviceWithIdentifier(identifier: UInt) -> MaBeeeDevice!
 
 - 存在しない場合はnilを返します。
 
+---
 
 ## MaBeeeDeviceとの接続
 
@@ -253,6 +258,8 @@ public func disconnect(device: MaBeeeDevice!)
   - device
     - 切断するMaBeeeDevice
 - この関数で切断したMaBeeeDeviceを再取得するには、スキャンする必要があります。
+
+---
 
 ## 通知の設定
 
