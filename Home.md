@@ -1,8 +1,16 @@
+- [チュートリアル・サンプルプロジェクト](#%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88)
 - [概要]()
 - [MaBeeeSDKの設定]()
 - [クラスの説明]()
-- [サンプルプロジェクト](#%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7%E3%82%AF%E3%83%88)
 
+## チュートリアル・サンプルプロジェクト
+
+こちらのリポジトリに含まれる、サンプルプロジェクトについての説明です。
+
+
+### [FirstMaBeee/FirstMaBeeeSwift](FirstMaBeee)
+
+とりあえず最も簡単にMaBeeeを使ってみるのが目的のプロジェクトです。
 
 ## MaBeeeiOSSDK概要
 
@@ -22,12 +30,5 @@
 - [MaBeeeScanViewController](MaBeeeScanViewController)
 
 
-## サンプルプロジェクト
 
-こちらのリポジトリに含まれる、サンプルプロジェクトについての説明です。
-
-
-### [FirstMaBeee/FirstMaBeeeSwift](FirstMaBeee)
-
-とりあえず最も簡単にMaBeeeを使ってみるのが目的のプロジェクトです。
 
