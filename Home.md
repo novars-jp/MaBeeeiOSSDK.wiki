@@ -21,8 +21,21 @@
 
 - とりあえず最も簡単にMaBeeeを使ってみるのが目的のプロジェクトです。
 - ソースコード１０行くらいで、MaBeeeの出力をスライダーで変更できます。
-- Objective-C, Swiftどちらの言語についても説明しています。
 - FirstMaBeee(Objctive-C), FirstMaBeeeSwift(Swift)です。
+
+
+### [UpdateProperties](UpdateProperties)
+
+- RSSI, Battery voltageの値を取得、更新するサンプルです。
+- MaBeeeAppからのプロパティ以外の更新通知についても説明します。
+- UpdateProperties(Objctive-C), UpdatePropertiesSwift(Swift)です。
+
+
+### [ScanUI]()
+
+- 追加予定です。
+- MaBeeeScanViewControllerを使わずに、スキャン・接続・切断などをするサンプルです。
+
 
 ## MaBeeeSDKの設定
 
