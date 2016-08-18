@@ -115,36 +115,47 @@ SliderのValue changedとViewControllerを接続します。
 **TODO Image**
 
 
-## デバイスの取得
+## MaBeeeDeviceの取得・出力の調整
 
+- MaBeeeDeviceは、MaBeeeAppクラスのシングルトンインスタンスが保持・管理しています。
+- MaBeeeAppクラスのdevices関数で、MaBeeeDeviceの配列が取得できます。
+- MaBeeeDeviceのpwmDutyプロパティを設定すると、MaBeeeの出力を設定できます。
+- ここでは、Sliderが変更された時に、MaBeeeAppのインスタンスからMaBeeeDeviceの配列を取得して、pwmDutyにSliderの値を設定します。
+- pwmDutyの値は0-100の整数、0~100%の意味です。
+- 以下のようにsliderValueChanged関数を修正します。
 
+**Objective-C**
 
-
-
-
-
-
-
-
-
-
-
-
-//    for device in MaBeeeApp.instance().devices() {
-//      device.pwmDuty = Int32(slider.value * 100)
-//    }
-//  }
-
+```objc
 - (IBAction)sliderValueChanged:(UISlider *)slider {
   for (MaBeeeDevice *device in MaBeeeApp.instance.devices) {
     device.pwmDuty = (int)(slider.value * 100);
   }
 }
+```
+
+**Swift**
+
+```swift
+@IBAction func sliderValueChanged(slider: UISlider) {
+  for device in MaBeeeApp.instance().devices() {
+    device.pwmDuty = Int32(slider.value * 100)
+  }
+}
+```
+
+### 実行
+
+- ビルドして実行します。
+- iOSのBluetoothがONになっているかを確認してください。
+- MaBeeeをおもちゃなどにセットして、おもちゃなどの電源をONにしてください。
+- スキャンボタンを押すと、MaBeeeScanViewControllerが表示されます。
+- セルをタップしてMaBeeeに接続します。
+- 閉じるボタンでMaBeeeScanViewControllerを閉じます。
+- Sliderを操作すると、おもちゃなどが動くはずです！
 
 
 
 
 
-、SliderのValue changedを
 
-## MaBeeeScanViewController
