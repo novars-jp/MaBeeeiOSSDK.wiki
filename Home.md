@@ -21,7 +21,8 @@
 
 - とりあえず最も簡単にMaBeeeを使ってみるのが目的のプロジェクトです。
 - ソースコード１０行くらいで、MaBeeeの出力をスライダーで変更できます。
-- FirstMaBeee(Objctive-C), FirstMaBeeeSwift(Swift)です。どちらの言語についても説明しています。
+- Objective-C, Swiftどちらの言語についても説明しています。
+  - FirstMaBeee(Objctive-C), FirstMaBeeeSwift(Swift)です。
 
 ## MaBeeeSDKの設定
 
