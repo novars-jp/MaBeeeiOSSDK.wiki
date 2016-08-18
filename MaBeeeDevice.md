@@ -4,7 +4,6 @@ MaBeeeDeviceクラスはMaBeeeを抽象化したクラスです。次のよう�
 - MaBeeeのプロパティの取得・更新
 - MaBeeeのプロパティの設定（pwmDuty, 出力の設定)
 
----
 
 ## コンテンツ
 
