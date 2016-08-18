@@ -2,10 +2,7 @@
 ## 概要
 
 - とりあえず簡単にMaBeeeを使ってみることを目的としたサンプルプロジェクトです。
-- FirstMaBeee
-  - Objective-Cのサンプルプロジェクトです。
-- FirstMaBeeeSwift
-  - Swiftのサンプルプロジェクトです。
+- samples配下のFirstMaBeee(Objective-C), FirstMaBeeeSwift(Swift)がそれになります。言語は違いますが内容は全く同じです。
 
 ## ライブラリのインポート
 
