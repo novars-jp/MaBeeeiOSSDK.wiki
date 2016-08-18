@@ -104,7 +104,7 @@ SliderのValue changedとViewControllerを接続します。
 - 2台のMaBeeeがある状態です。
 - セルには、MaBeeeの名前、RSSI、接続しているかどうかのアイコンが表示されます。
 
-**TODO Image**
+![MaBeeeScanViewController](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/scan.png)
 
 
 ### 接続
@@ -112,7 +112,7 @@ SliderのValue changedとViewControllerを接続します。
 - セルをタップすると接続します。
 - 接続すると赤いアイコンになります。
 
-**TODO Image**
+![MaBeeeScanViewController](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/scan_connected.png)
 
 
 ## MaBeeeDeviceの取得・出力の調整
