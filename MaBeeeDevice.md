@@ -243,7 +243,6 @@ func updateRssi()
 - rssiの値が非同期に更新されます。
 - rssiUpdatedAtのタイムスタンプも同時に更新されます。
 - MaBeeeDeviceRssiDidUpdateNotificationで更新通知を受け取ることができます。
-- **TODO 通知まわりの説明**
 
 ---
 
@@ -266,7 +265,6 @@ func updateBatteryVoltage()
 - batteryVoltageの値が非同期に更新されます。
 - batteryVoltageUpdatedAtのタイムスタンプも同時に更新されます。
 - MaBeeeDeviceBatteryVoltageDidUpdateNotificationで更新通知を受け取ることができます。
-- **TODO 通知まわりの説明**
 
 ---
 
