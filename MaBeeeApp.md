@@ -1,9 +1,9 @@
 - [概要](#%E6%A6%82%E8%A6%81)
 - [インスタンスの取得](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
 - [iOSデバイスのBluetoothの状態取得](#ios%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%81%AEbluetooth%E3%81%AE%E7%8A%B6%E6%85%8B%E5%8F%96%E5%BE%97)
-- [MaBeeeDeviceのスキャン]()
+- [MaBeeeDeviceのスキャン](#mabeeedevice%E3%81%AE%E3%82%B9%E3%82%AD%E3%83%A3%E3%83%B3)
+- [MaBeeeDeviceの取得](#mabeeedevice%E3%81%AE%E5%8F%96%E5%BE%97)g
 - [MaBeeeDeviceへの接続]()
-- [MaBeeeDeviceの取得]()
 - [通知の設定](#%E9%80%9A%E7%9F%A5%E3%81%AE%E8%A8%AD%E5%AE%9A)
 
 
