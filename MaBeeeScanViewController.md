@@ -1,3 +1,6 @@
+- [概要](#%E6%A6%82%E8%A6%81)
+- [表示](#%E8%A1%A8%E7%A4%BA)
+
 ## 概要
 
 - MaBeeeDeviceをスキャンして接続する部分のUIを提供します。
@@ -21,6 +24,10 @@ MaBeeeScanViewControllerを表示します。
 ```swift
 public func show(parentViewController: UIViewController!)
 ```
+
+- 引数
+  - parentViewController
+    - 親となるViewControllerを渡してください
 
 - 表示後、スキャンを開始します。
 - 閉じるボタンを押すと、スキャンを停止します。
