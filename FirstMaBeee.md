@@ -11,15 +11,140 @@
 
 ![Embedded Binaries](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/embedded_binaries.png)
 
+- ViewControllerにインポート宣言を追加します。
+
+- **Objective-C**
+
+```objc
+@import MaBeeeSDK;
+```
+
+- **Swift**
+
+```swift
+import MaBeeeSDK
+```
+
 - [くわしくはこちら](%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88)
 
 
 ## UIの作成
 
-1. Storyboardで、Scanボタン1つと、スライダーをもつ画面を作ります。
+### 1. Storyboard
+
+Scanボタン1つと、スライダーをもつ画面を作ります。
 
 ![Embedded Binaries](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/first_mabeee_storyboard.png)
 
-2. ScanボタンのTouch up insideと、SliderのValue changedを
+### 2. Scanボタン
+
+ScanボタンのTouch up insideとViewControllerを接続します。
+
+**Objective-C**
+```objc
+- (IBAction)scanButtonPressed:(UIButton *)sender {
+}
+```
+
+#### Swift
+
+```swift
+@IBAction func scanButtonPressed(sender: UIButton) {
+}
+```
+
+### 3. Slider
+
+SliderのValue changedとViewControllerを接続します。
+
+**Objective-C**
+
+```objc
+- (IBAction)sliderValueChanged:(UISlider *)slider {
+}
+```
+
+**Swift**
+
+```swift
+@IBAction func sliderValueChanged(slider: UISlider) {
+}
+```
+
+## MaBeeeScanViewController
+
+- MaBeeeScanViewControllerはMaBeeeDeviceのスキャンと接続を簡単に実装できるUIを提供します。
+- Scanボタンが押されたときに、MaBeeeScanViewControllerを生成して表示するコードを追加します。
+- 単純にインスタンスを生成して、show関数を呼ぶだけです。
+
+**Objective-C**
+
+```objc
+- (IBAction)scanButtonPressed:(UIButton *)sender {
+  MaBeeeScanViewController *vc = MaBeeeScanViewController.new;
+  [vc show:self];
+}
+```
+
+**Swift**
+
+```swift
+@IBAction func scanButtonPressed(sender: UIButton) {
+  let vc = MaBeeeScanViewController()
+  vc.show(self)
+}
+```
+
+### スキャン実行
+
+- ビルドして実行します。
+- iOSのBluetoothがONになっているかを確認してください。
+- MaBeeeをおもちゃなどにセットして、おもちゃなどの電源をONにしてください。
+- スキャンボタンを押すと、MaBeeeScanViewControllerが表示されます。
+- 2台のMaBeeeがある状態です。
+- セルには、MaBeeeの名前、RSSI、接続しているかどうかのアイコンが表示されます。
+
+**TODO Image**
+
+
+### 接続
+
+- セルをタップすると接続します。
+- 接続すると赤いアイコンになります。
+
+**TODO Image**
+
+
+## デバイスの取得
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//    for device in MaBeeeApp.instance().devices() {
+//      device.pwmDuty = Int32(slider.value * 100)
+//    }
+//  }
+
+- (IBAction)sliderValueChanged:(UISlider *)slider {
+  for (MaBeeeDevice *device in MaBeeeApp.instance.devices) {
+    device.pwmDuty = (int)(slider.value * 100);
+  }
+}
+
+
+
+
+
+、SliderのValue changedを
 
 ## MaBeeeScanViewController
