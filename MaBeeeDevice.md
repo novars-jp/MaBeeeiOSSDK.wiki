@@ -11,12 +11,14 @@ MaBeeeDeviceクラスはMaBeeeを抽象化したクラスです。次のよう�
 - MaBeeeのプロパティの取得・更新
 - MaBeeeのプロパティの設定（pwmDuty, 出力の設定)
 
+---
 
 ## インスタンスの取得
 
 インスタンスはMaBeeeApp内部でスキャン時に生成されます。
 [MaBeeeApp](../MaBeeeApp/)のdevicesから取得してください。
 
+---
 
 ## MaBeeeのプロパティ
 
@@ -212,6 +214,7 @@ var pwmDuty: Int32
 - 設定した値がMaBeeeに設定されます。
 - MaBeeeからの取得は行ないません。設定した値が取得できます。
 
+---
 
 ## プロパティの更新要求
 
@@ -265,6 +268,7 @@ func updateBatteryVoltage()
 - MaBeeeDeviceBatteryVoltageDidUpdateNotificationで更新通知を受け取ることができます。
 - **TODO 通知まわりの説明**
 
+---
 
 ## MaBeeeDeviceState
 
