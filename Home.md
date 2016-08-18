@@ -1,3 +1,12 @@
+- 概要
+- MaBeeeSDKの設定
+- クラスの説明
+
+## MaBeeeiOSSDK概要
+
+- MaBeeeiOSSDKはMaBeeeをiOSから使うためのライブラリです。
+- MaBeee.frameworkがそのライブラリ本体です。
+- Objective-C, Swiftどちらからでも使用できます。ライブラリ本体はObjective-Cで書かれています。
 
 ## MaBeeeSDKの設定
 
