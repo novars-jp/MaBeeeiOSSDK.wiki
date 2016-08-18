@@ -152,7 +152,7 @@ SliderのValue changedとViewControllerを接続します。
 - スキャンボタンを押すと、MaBeeeScanViewControllerが表示されます。
 - セルをタップしてMaBeeeに接続します。
 - 閉じるボタンでMaBeeeScanViewControllerを閉じます。
-- Sliderを操作すると、おもちゃなどが動くはずです！
+- Sliderを操作すると、おもちゃなどが動くはずです。
 
 
 
