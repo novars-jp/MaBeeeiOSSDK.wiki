@@ -1,6 +1,6 @@
-- 概要
-- [インスタンスの取得](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
-- iOSデバイスのBluetoothの状態取得
+- [概要](#%E6%A6%82%E8%A6%81)
+- [インスタンスの取得](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
+- [iOSデバイスのBluetoothの状態取得](#ios%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9%E3%81%AEbluetooth%E3%81%AE%E7%8A%B6%E6%85%8B%E5%8F%96%E5%BE%97)
 - MaBeeeのスキャン
 - MaBeeeへの接続
 - デバイスの取得
@@ -88,11 +88,81 @@ func centralManagerState() -> CBCentralManagerState
 
 ### startScan
 
-### - (void)stopScan;
-- (BOOL)isScanning;
+スキャンを開始します。
+
+#### Objective-C
+
+```objc
+- (void)startScan:(MaBeeeScanHandler)scanHandler;
+```
+
+#### Swift
+
+```swift
+func startScan(scanHandler: MaBeeeScanHandler!)
+```
+
+- scanHandler
+  - [MaBeeeScanHandler](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp/_edit#mabeeescanhandler)
+  - スキャン時に更新データを受け取るハンドラです。
+  - MaBeeeDeviceが追加・削除された場合に呼び出されます。
+  - 引数のdevicesをテーブルビューに表示するなどが可能です。
 
 
+### MaBeeeScanHandler
+
+スキャン時に更新データを受け取るハンドラです。
+
+#### Objective-C
+
+```objc
 typedef void (^MaBeeeScanHandler)(NSArray<MaBeeeDevice *> *devices);
+```
+
+#### Swift
+
+```swift
+([MaBeeeDevice]!) -> Void
+```
+
+- [startScan](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp/_edit#startscan)の引数のハンドラの型です。
+
+
+### stopScan
+
+スキャンを停止します。
+
+#### Objective-C
+
+```objc
+- (void)stopScan;
+```
+
+#### Swift
+
+```swift
+func stopScan()
+```
+
+
+### isScanning
+
+現在のスキャンしているかを返します。
+
+#### Objective-C
+
+```objc
+- (BOOL)isScanning;
+```
+
+#### Swift
+
+```swift
+func isScanning() -> Bool
+```
+
+- スキャン中の場合はture, スキャンしていない場合はfalseを返します。
+
 
 ## 通知の設定
 
