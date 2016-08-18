@@ -1,16 +1,17 @@
+## コンテンツ
+
+- [概要](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeDevice#%E6%A6%82%E8%A6%81)
+- [インスタンスの取得](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
+- [MaBeeeのプロパティ](#mabeee%E3%81%AE%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3)
+- [プロパティの更新要求](#%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%81%AE%E6%9B%B4%E6%96%B0%E8%A6%81%E6%B1%82)
+- [MaBeeeDeviceState](#mabeeedevicestate)
+
+
 ## 概要
 
 MaBeeeDeviceクラスはMaBeeeを抽象化したクラスです。次のような機能があります。
 - MaBeeeのプロパティの取得・更新
 - MaBeeeのプロパティの設定（pwmDuty, 出力の設定)
-
-
-## コンテンツ
-
-- [インスタンスの取得](#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
-- [MaBeeeのプロパティ](#mabeee%E3%81%AE%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3)
-- [プロパティの更新要求](#%E3%83%97%E3%83%AD%E3%83%91%E3%83%86%E3%82%A3%E3%81%AE%E6%9B%B4%E6%96%B0%E8%A6%81%E6%B1%82)
-- [MaBeeeDeviceState](#mabeeedevicestate)
 
 
 ## インスタンスの取得
