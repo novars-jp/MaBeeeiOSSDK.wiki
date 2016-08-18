@@ -1,3 +1,14 @@
+## コンテンツ
+
+- 概要
+- [インスタンスの取得](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
+- iOSデバイスのBluetoothの状態取得
+- MaBeeeのスキャン
+- MaBeeeへの接続
+- デバイスの取得
+- 通知の設定
+
+
 ## 概要
 
 MaBeeeAppクラスはこのSDKの中心となるクラスです。
@@ -6,15 +17,6 @@ MaBeeeAppクラスはこのSDKの中心となるクラスです。
 - MaBeeeのスキャン・接続
 - MaBeeeDeviceオブジェクトの生成・管理
 - MaBeeeDeviceおよびBluetoothの状態などの通知
-
-## コンテンツ
-
-- [インスタンスの取得](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp#%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%B9%E3%81%AE%E5%8F%96%E5%BE%97)
-- iOSデバイスのBluetoothの状態取得
-- MaBeeeのスキャン
-- MaBeeeへの接続
-- デバイスの取得
-- 通知の設定
 
 
 ## インスタンスの取得
