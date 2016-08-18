@@ -108,6 +108,7 @@ func startScan(scanHandler: MaBeeeScanHandler!)
   - MaBeeeDeviceが追加・削除された場合に呼び出されます。
   - 引数のdevicesをテーブルビューに表示するなどが可能です。
 
+---
 
 ### MaBeeeScanHandler
 
@@ -127,6 +128,7 @@ typedef void (^MaBeeeScanHandler)(NSArray<MaBeeeDevice *> *devices);
 
 - [startScan](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp/_edit#startscan)の引数のハンドラの型です。
 
+---
 
 ### stopScan
 
@@ -144,6 +146,7 @@ typedef void (^MaBeeeScanHandler)(NSArray<MaBeeeDevice *> *devices);
 func stopScan()
 ```
 
+---
 
 ### isScanning
 
@@ -161,10 +164,98 @@ func stopScan()
 func isScanning() -> Bool
 ```
 
-- スキャン中の場合はture, スキャンしていない場合はfalseを返します。
+- スキャン中の場合はYES/ture, スキャンしていない場合はNO/falseを返します。
 
 
 ## 通知の設定
+
+### addObserver
+
+MaBeeeAppからの通知を受け取るオブジェクトとセレクタを追加します。
+
+#### Objective-C
+
+```objc
+- (void)addObserver:(id)observer selector:(SEL)selector;
+```
+
+#### Swift
+```swift
+func addObserver(observer: AnyObject!, selector: Selector)
+```
+
+- 引数
+  - observer
+    - 通知を受け取るオブジェクトを指定します。
+  - selector
+    - 通知を受け取る関数を指定します。
+- 通常はUIViewControllerのviewDidAppearなどで設定します。
+
+---
+
+### removeObserver
+
+MaBeeeAppの通知を受け取るオブジェクトを削除します。
+
+#### Objective-C
+
+```objc
+- (void)removeObserver:(id)observer;
+```
+
+#### Swift
+
+```swift
+func removeObserver(observer: AnyObject!)
+```
+
+- 引数
+  - observer
+    - 削除対象のオブジェクト
+- 通常はUIViewControllerのviewWillDisappearなどで削除します。
+
+---
+
+### MaBeeeCentralManagerDidUpdateNotification
+
+[CBCentralManager/state](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBCentralManager_Class/#//apple_ref/occ/instp/CBCentralManager/state)が変更されたときの通知です。
+
+#### Objective-C
+
+```objc
+extern NSString *MaBeeeCentralManagerDidUpdateNotification;
+```
+
+#### Swift
+```swift
+public let MaBeeeCentralManagerDidUpdateNotification: String
+```
+
+---
+
+### MaBeeeDeviceDidConnectNotification
+
+MaBeeeへの接続が完了したときの通知です。
+
+#### Objective-C
+
+```objc
+extern NSString *MaBeeeDeviceDidConnectNotification;
+```
+
+
+extern NSString *MaBeeeDeviceDidDisconnectNotification;
+extern NSString *MaBeeeDeviceRssiDidUpdateNotification;
+extern NSString *MaBeeeDeviceBatteryVoltageDidUpdateNotification;
+
+
+
+// Notifications
+
+public let MaBeeeDeviceDidConnectNotification: String
+public let MaBeeeDeviceDidDisconnectNotification: String
+public let MaBeeeDeviceRssiDidUpdateNotification: String
+public let MaBeeeDeviceBatteryVoltageDidUpdateNotification: String
 
 
 
