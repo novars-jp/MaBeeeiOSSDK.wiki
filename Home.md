@@ -31,10 +31,11 @@
 - UpdateProperties(Objctive-C), UpdatePropertiesSwift(Swift)です。
 
 
-### [ScanUI]()
+### [ScanUI](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/ScanUI)
 
-- 追加予定です。
-- MaBeeeScanViewControllerを使わずに、スキャン・接続・切断などをするサンプルです。
+- スキャン・接続・切断などをするサンプルです。
+- UIの細かい部分以外は、MaBeeeScanViewControllerと同じものを実装しています。
+- ScanUI(Objective-C), ScanUISwift(Swift)です。
 
 
 ## MaBeeeSDKの設定
