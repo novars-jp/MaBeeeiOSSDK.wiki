@@ -122,6 +122,11 @@ TextViewのReferencing OutletsとViewControllerを接続します。
 
 ## MaBeeeAppからの通知の受信設定
 
+- MaBeeeAppはシングルトンのインスタンスで、BluetoothやMaBeeeDeviceなどを管理します。
+- MaBeeeAppから、Bluetoothの状態の変化、デバイスの切断、プロパティの更新などの通知を受信することができます。
+- ここでは、ViewControllerのviewDidAppearで通知の受けるように設定、viewWillDisappearで通知を受けないように設定しています。
+- [通知についてくわしくはこちら](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp#%E9%80%9A%E7%9F%A5%E3%81%AE%E8%A8%AD%E5%AE%9A)
+
 **Objective-C**
 
 ```objc
