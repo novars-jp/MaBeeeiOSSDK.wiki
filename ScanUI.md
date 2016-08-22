@@ -315,7 +315,7 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
 
 **Objective-C**
 
-```
+```objc
 - (void)viewDidAppear:(BOOL)animated {
   [super viewDidAppear:animated];
   [MaBeeeApp.instance addObserver:self selector:@selector(receiveNotification:)];
