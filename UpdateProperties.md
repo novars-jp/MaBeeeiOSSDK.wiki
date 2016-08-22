@@ -280,7 +280,7 @@ func receiveNotification(notification: NSNotification) {
 - 閉じるボタンでMaBeeeScanViewControllerを閉じます。
 - Updateボタンを押すと、以下のように画面が更新されるはずです。
 
-![result](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/update_properties_result.png)
+![update_properties_result](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/update_properties_result.png)
 
 
 
