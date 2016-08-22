@@ -73,8 +73,6 @@ TextViewのReferencing OutletsとViewControllerを接続します。
 **Swift
 ```swift
 @IBOutlet weak var textView: UITextView!
-@IBAction func sliderValueChanged(slider: UISlider) {
-}
 ```
 
 ## MaBeeeScanViewController
