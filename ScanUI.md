@@ -164,3 +164,104 @@ override func viewWillDisappear(animated: Bool) {
 // Swift
 [<MaBeeeDevice: 0x155b8240>, <MaBeeeDevice: 0x156b4b20>]
 ```
+
+## テーブルビューへの表示
+
+- スキャンにヒットしたMaBeeeDeviceをテーブルビューに表示します。
+
+### 1. メンバ変数の追加
+
+- セルに表示するためにクラスのメンバ変数として、MaBeeeDeviceの配列を宣言します。
+
+**Objective-C**
+
+```objc
+@interface ScanTableViewController ()
+@property (nonatomic, strong) NSArray<MaBeeeDevice *> *devices;
+@end
+```
+
+**Swift**
+
+```swift
+var maBeeeDevices:[MaBeeeDevice]?
+```
+
+### 2. MaBeeeDeviceの配列の保持
+
+- startScanのコールバックの引数のMaBeeeDeviceの配列を保持します。
+- 
+
+
+**Objective-C**
+
+```objc
+[MaBeoeeApp.instance startScan:^(NSArray<MaBeeeDevice *> *devices) {
+  NSLog(@"%@", devices);
+  self.devices = devices;
+  [self.tableView reloadData];
+}];
+```
+
+**Swift**
+
+```swift
+MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]!) in
+  print(devices)
+  self.maBeeeDevices = devices
+  self.tableView.reloadData()
+})
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 0. MaBeeeDeviceの状態を文字列にする関数を準備します
+
+- MaBeeeDeviceをセルに表示するときに、MaBeeeDeviceのstateを文字列にする関数です。
+- 必須ではありませんが、わかりやすくするために関数としました。
+
+```objc
+- (NSString *)stateString:(MaBeeeDevice *)device {
+  NSString *stateString;
+  switch (device.state) {
+    case MaBeeeDeviceStateDisconnected:
+      stateString = @"Disconnected";
+      break;
+    case MaBeeeDeviceStateConnecting:
+      stateString = @"Connecting";
+      break;
+    case MaBeeeDeviceStateConnected:
+      stateString = @"Connected";
+      break;
+  }
+  return stateString;
+}
+```
+  func stateString(state: MaBeeeDeviceState) -> String {
+    var stateString: String
+    switch (state) {
+    case .Disconnected:
+      stateString = "Disconnected"
+    case .Connecting:
+      stateString = "Connecting"
+    case .Connected:
+      stateString = "Connected"
+    }
+    return stateString
+  }
+
+
+
