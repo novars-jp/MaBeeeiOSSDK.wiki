@@ -109,8 +109,8 @@ func doneButtonPressed() {
 
 ## スキャンの開始と停止
 
-- スキャンの開始はMaBeeeAppクラスのstartScan関数で行ないます。コールバックを指定するとスキャンにヒットしたデバイスを引数に呼ばれます。
-- スキャンの停止はMaBeeeAppクラスのstopScan関数で行ないます。
+- スキャンの開始は[MaBeeeAppクラスのstartScan関数](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp#startscan)で行ないます。コールバックを指定するとスキャンにヒットしたデバイスを引数に呼ばれます。
+- スキャンの停止は[MaBeeeAppクラスのstopScan関数](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/MaBeeeApp#stopscan)で行ないます。
 - ここではviewDidAppearでスキャン開始、viewWillDisappearでスキャンを停止します。
 - 単純にヒットしたMaBeeeDeviceをコンソールに出力しています。
 
