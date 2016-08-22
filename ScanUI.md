@@ -189,9 +189,7 @@ var maBeeeDevices:[MaBeeeDevice]?
 
 ### 2. MaBeeeDeviceの配列の保持
 
-- startScanのコールバックの引数のMaBeeeDeviceの配列を保持します。
-- 
-
+- viewDidAppearのstartScanのコールバックに、デバイスの保持とテーブルビューのリロードを追記します。
 
 **Objective-C**
 
@@ -213,6 +211,48 @@ MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]!) in
 })
 ```
 
+### セルの表示
+
+- numberOfRowsInSection, cellForRowAtIndexPathの2つの関数をoverrideします。
+- numberOfRowsInSectionでは、保持しているMaBeeeDeviceの配列の要素数を返します。
+- cellForRowAtIndexPathでは、MaBeeeDeviceを取得して、name, rssi, stateを整形してセルに表示しています。
+- stateを文字列にするために[stateString]()という関数を準備しました。
+
+**Objective-C**
+
+```objc
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+  return self.devices.count;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+  UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"MaBeeeDeviceCell"];
+  MaBeeeDevice *device = self.devices[indexPath.row];
+  NSString *state = [self stateString:device];
+  cell.textLabel.text = [NSString stringWithFormat:@"%@, %d, %@", device.name, device.rssi, state];
+  return cell;
+}
+```
+
+```swift
+override func tableView(tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+  if let devices = maBeeeDevices {
+    return devices.count;
+  }
+  return 0;
+}
+
+override func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath: NSIndexPath) -> UITableViewCell {
+  let cell = tableView.dequeueReusableCellWithIdentifier("MaBeeeDeviceCell", forIndexPath: indexPath)
+  if let device = maBeeeDevices?[indexPath.row] {
+    cell.textLabel?.text = String(format: "%@, %d, %@",
+                                  device.name,
+                                  device.rssi,
+                                  self.stateString(device.state))
+  }
+  return cell;
+}
+```
 
 
 
@@ -222,16 +262,11 @@ MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]!) in
 
 
 
-
-
-
-
-
-
-### 0. MaBeeeDeviceの状態を文字列にする関数を準備します
+### stateString関数
 
 - MaBeeeDeviceをセルに表示するときに、MaBeeeDeviceのstateを文字列にする関数です。
 - 必須ではありませんが、わかりやすくするために関数としました。
+- あまり本題とは関係ないです。
 
 ```objc
 - (NSString *)stateString:(MaBeeeDevice *)device {
