@@ -364,6 +364,9 @@ func receiveNotification(notification: NSNotification) {
 ### 3. 実行
 
 - 実行して、セルをタップすると接続して、以下のようにConnectedという表示になります。
+- この状態でScanTableViewControllerを閉じて、スライダーを操作するとMaBeeeDeviceの出力が変更できます。
+
+![scan_table_view_connected](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/scan_table_view_connected.png)
 
 
 
