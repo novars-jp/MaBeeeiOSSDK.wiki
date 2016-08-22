@@ -279,6 +279,7 @@ func receiveNotification(notification: NSNotification) {
 - セルをタップしてMaBeeeに接続します。
 - 閉じるボタンでMaBeeeScanViewControllerを閉じます。
 - Updateボタンを押すと、以下のように画面が更新されるはずです。
+- ![result](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/update_properties_result.png)
 
 
 
