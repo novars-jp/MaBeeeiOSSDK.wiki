@@ -261,7 +261,9 @@ override func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath:
 ![scan_table_view](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/scan_table_view.png)
 
 
-## 接続
+## 接続・切断・仕上げ
+
+### 1. 接続
 
 - セルをタップして、選択されたデバイスに接続できるようにします。
 - didSelectRowAtIndexPath関数をoverrideします。
@@ -305,7 +307,7 @@ override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPat
 }
 ```
 
-## 仕上げ・通知の設定
+### 2. 仕上げ・通知の設定
 
 - この状態でも動作しますが、接続の状態をすぐに反映するために、通知を受け取ってテーブルビューを更新するようにします。
 - viewDidAppearでaddObserver、viewWillDisappearでremoveObserverを呼びます。
@@ -359,17 +361,22 @@ func receiveNotification(notification: NSNotification) {
 }
 ```
 
+### 3. 実行
+
+- 実行して、セルをタップすると接続して、以下のようにConnectedという表示になります。
 
 
 
 
 
 
-### stateString関数
+## stateString関数
 
 - MaBeeeDeviceをセルに表示するときに、MaBeeeDeviceのstateを文字列にする関数です。
 - 必須ではありませんが、わかりやすくするために関数としました。
 - あまり本題とは関係ないです。
+
+**Objective-C**
 
 ```objc
 - (NSString *)stateString:(MaBeeeDevice *)device {
@@ -388,18 +395,23 @@ func receiveNotification(notification: NSNotification) {
   return stateString;
 }
 ```
-  func stateString(state: MaBeeeDeviceState) -> String {
-    var stateString: String
-    switch (state) {
-    case .Disconnected:
-      stateString = "Disconnected"
-    case .Connecting:
-      stateString = "Connecting"
-    case .Connected:
-      stateString = "Connected"
-    }
-    return stateString
+
+**Swift**
+
+```swift
+func stateString(state: MaBeeeDeviceState) -> String {
+  var stateString: String
+  switch (state) {
+  case .Disconnected:
+    stateString = "Disconnected"
+  case .Connecting:
+    stateString = "Connecting"
+  case .Connected:
+    stateString = "Connected"
   }
+  return stateString
+}
+```
 
 
 
