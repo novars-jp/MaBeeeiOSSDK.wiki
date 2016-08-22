@@ -1,1 +1,160 @@
-サンプルプロジェクトは動くと思います、ドキュメント準備中
+## 概要
+
+- MaBeeeのプロパティを更新するサンプルプロジェクトです。
+- samples配下のUpdateProperties(Objective-C), UpdatePropertiesSwift(Swift)がそれになります。言語は違いますが内容は全く同じです。
+
+
+## ライブラリのインポート
+
+- Embedded BinariesにMaBeee.frameworkをドラッグドロップして追加します。
+
+![Embedded Binaries](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/embedded_binaries.png)
+
+- ViewControllerにインポート宣言を追加します。
+
+- **Objective-C**
+
+```objc
+@import MaBeeeSDK;
+```
+
+- **Swift**
+
+```swift
+import MaBeeeSDK
+```
+
+- [くわしくはこちら](%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88)
+
+
+## UIの作成
+
+### 1. Storyboard
+
+ScanボタンとUｐdateボタン、TextViewがあるUIを作成します。
+
+![Embedded Binaries](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/update_properties_storyboard.png)
+
+### 2. Scanボタン
+
+ScanボタンのTouch up insideとViewControllerを接続します。
+
+**Objective-C**
+```objc
+- (IBAction)scanButtonPressed:(UIButton *)sender {
+}
+```
+
+#### Swift
+
+```swift
+@IBAction func scanButtonPressed(sender: UIButton) {
+}
+```
+
+### 3. Slider
+
+SliderのValue changedとViewControllerを接続します。
+
+**Objective-C**
+
+```objc
+- (IBAction)sliderValueChanged:(UISlider *)slider {
+}
+```
+
+**Swift**
+
+```swift
+@IBAction func sliderValueChanged(slider: UISlider) {
+}
+```
+
+## MaBeeeScanViewController
+
+- MaBeeeScanViewControllerはMaBeeeDeviceのスキャンと接続を簡単に実装できるUIを提供します。
+- Scanボタンが押されたときに、MaBeeeScanViewControllerを生成して表示するコードを追加します。
+- 単純にインスタンスを生成して、show関数を呼ぶだけです。
+
+**Objective-C**
+
+```objc
+- (IBAction)scanButtonPressed:(UIButton *)sender {
+  MaBeeeScanViewController *vc = MaBeeeScanViewController.new;
+  [vc show:self];
+}
+```
+
+**Swift**
+
+```swift
+@IBAction func scanButtonPressed(sender: UIButton) {
+  let vc = MaBeeeScanViewController()
+  vc.show(self)
+}
+```
+
+### スキャン実行
+
+- ビルドして実行します。
+- iOSのBluetoothがONになっているかを確認してください。
+- MaBeeeをおもちゃなどにセットして、おもちゃなどの電源をONにしてください。
+- スキャンボタンを押すと、MaBeeeScanViewControllerが表示されます。
+- 2台のMaBeeeがある状態です。
+- セルには、MaBeeeの名前、RSSI、接続しているかどうかのアイコンが表示されます。
+
+![MaBeeeScanViewController](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/scan.png)
+
+
+### 接続
+
+- セルをタップすると接続します。
+- 接続すると赤いアイコンになります。
+
+![MaBeeeScanViewController](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/scan_connected.png)
+
+
+## MaBeeeDeviceの取得・出力の調整
+
+- MaBeeeDeviceは、MaBeeeAppクラスのシングルトンインスタンスが保持・管理しています。
+- MaBeeeAppクラスのdevices関数で、MaBeeeDeviceの配列が取得できます。
+- MaBeeeDeviceのpwmDutyプロパティを設定すると、MaBeeeの出力を設定できます。
+- ここでは、Sliderが変更された時に、MaBeeeAppのインスタンスからMaBeeeDeviceの配列を取得して、pwmDutyにSliderの値を設定します。
+- pwmDutyの値は0-100の整数、0~100%の意味です。
+- 以下のようにsliderValueChanged関数を修正します。
+
+**Objective-C**
+
+```objc
+- (IBAction)sliderValueChanged:(UISlider *)slider {
+  for (MaBeeeDevice *device in MaBeeeApp.instance.devices) {
+    device.pwmDuty = (int)(slider.value * 100);
+  }
+}
+```
+
+**Swift**
+
+```swift
+@IBAction func sliderValueChanged(slider: UISlider) {
+  for device in MaBeeeApp.instance().devices() {
+    device.pwmDuty = Int32(slider.value * 100)
+  }
+}
+```
+
+### 実行
+
+- ビルドして実行します。
+- iOSのBluetoothがONになっているかを確認してください。
+- MaBeeeをおもちゃなどにセットして、おもちゃなどの電源をONにしてください。
+- スキャンボタンを押すと、MaBeeeScanViewControllerが表示されます。
+- セルをタップしてMaBeeeに接続します。
+- 閉じるボタンでMaBeeeScanViewControllerを閉じます。
+- Sliderを操作すると、おもちゃなどが動くはずです。
+
+
+
+
+
+
