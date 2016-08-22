@@ -46,7 +46,7 @@ import MaBeeeSDK
 
 ### 3. Slider
 
-- こちらは[FirstMaBeee](FirstMaBeee)と同じように接続、ソースを記述します。
+- こちらは[FirstMaBeee](FirstMaBeee)と同じようにViewControllerクラスに接続して、ソースを記述します。
 
 **Objective-C**
 
@@ -68,12 +68,46 @@ import MaBeeeSDK
 }
 ```
 
-
-
-
 ## ScanTableViewController
 
-- 作成してStoryboardに紐付けた新しいクラスです。
+- 作成してStoryboardに紐付けた新しいクラスです。このクラスでスキャン・接続などの説明をします。
+
+### 1. Doneボタンの設置
+
+- 本題に入る前に、Doneボタンを作成してScanTableViewControllerを閉じれるようにします。
+
+**Objective-C**
+
+```objc
+- (void)viewDidLoad {
+  [super viewDidLoad];
+  self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc]
+                                           initWithBarButtonSystemItem:UIBarButtonSystemItemDone
+                                           target:self
+                                           action:@selector(doneButtonPressed:)];
+}
+
+- (void)doneButtonPressed:(UIBarButtonItem *)doneButton {
+  [self dismissViewControllerAnimated:YES completion:NULL];
+}
+```
+
+**Swift**
+
+```swift
+  override func viewDidLoad() {
+    super.viewDidLoad()
+    self.navigationItem.leftBarButtonItem = UIBarButtonItem(barButtonSystemItem: .Done,
+                                                            target: self,
+                                                            action: #selector(doneButtonPressed))
+  }
+
+  func doneButtonPressed() {
+    self.dismissViewControllerAnimated(true, completion: nil)
+  }
+```
+
+
 
 
 
