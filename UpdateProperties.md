@@ -70,7 +70,8 @@ TextViewのReferencing OutletsとViewControllerを接続します。
 @end
 ```
 
-**Swift
+**Swift**
+
 ```swift
 @IBOutlet weak var textView: UITextView!
 ```
@@ -119,11 +120,47 @@ TextViewのReferencing OutletsとViewControllerを接続します。
 ![MaBeeeScanViewController](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/scan_connected.png)
 
 
-## MaBeeeDeviceの取得・出力の調整
+## MaBeeeAppからの通知の受信設定
+
+**Objective-C**
+
+```objc
+- (void)viewDidAppear:(BOOL)animated {
+  [super viewDidAppear:animated];
+  [MaBeeeApp.instance addObserver:self selector:@selector(receiveNotification:)];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+  [super viewWillDisappear:animated];
+  [MaBeeeApp.instance removeObserver:self];
+}
+```
+
+**Swift**
+
+```swift
+  override func viewDidAppear(animated: Bool) {
+    super.viewDidAppear(animated)
+    MaBeeeApp.instance().addObserver(self, selector: #selector(ViewController.receiveNotification(_:)))
+  }
+
+  override func viewWillDisappear(animated: Bool) {
+    super.viewWillDisappear(animated)
+    MaBeeeApp.instance().removeObserver(self)
+  }
+```
+
+
+## MaBeeeDeviceの取得・プロパティの更新
 
 - MaBeeeDeviceは、MaBeeeAppクラスのシングルトンインスタンスが保持・管理しています。
 - MaBeeeAppクラスのdevices関数で、MaBeeeDeviceの配列が取得できます。
-- MaBeeeDeviceのpwmDutyプロパティを設定すると、MaBeeeの出力を設定できます。
+- MaBeeeDeviceのupdateRssi, updateBatteryVoltage関数で
+
+
+
+
+
 - ここでは、Sliderが変更された時に、MaBeeeAppのインスタンスからMaBeeeDeviceの配列を取得して、pwmDutyにSliderの値を設定します。
 - pwmDutyの値は0-100の整数、0~100%の意味です。
 - 以下のようにsliderValueChanged関数を修正します。
