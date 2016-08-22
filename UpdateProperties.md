@@ -31,17 +31,20 @@ import MaBeeeSDK
 
 ### 1. Storyboard
 
-ScanボタンとUｐdateボタン、TextViewがあるUIを作成します。
+ScanボタンとUpdateボタン、TextViewがあるUIを作成します。
 
 ![Embedded Binaries](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/update_properties_storyboard.png)
 
-### 2. Scanボタン
+### 2. Scanボタン、Updateボタン
 
-ScanボタンのTouch up insideとViewControllerを接続します。
+Scanボタン、UpdateボタンのTouch up insideとViewControllerを接続します。
 
 **Objective-C**
 ```objc
 - (IBAction)scanButtonPressed:(UIButton *)sender {
+}
+
+- (IBAction)updateButtonPressed:(UIButton *)sender {
 }
 ```
 
@@ -50,22 +53,26 @@ ScanボタンのTouch up insideとViewControllerを接続します。
 ```swift
 @IBAction func scanButtonPressed(sender: UIButton) {
 }
+
+@IBAction func updateButtonPressed(sender: UIButton) {
+}
 ```
 
-### 3. Slider
+### 3. TextView
 
-SliderのValue changedとViewControllerを接続します。
+TextViewのReferencing OutletsとViewControllerを接続します。
 
 **Objective-C**
 
 ```objc
-- (IBAction)sliderValueChanged:(UISlider *)slider {
-}
+@interface ViewController ()
+@property (weak, nonatomic) IBOutlet UITextView *textView;
+@end
 ```
 
-**Swift**
-
+**Swift
 ```swift
+@IBOutlet weak var textView: UITextView!
 @IBAction func sliderValueChanged(slider: UISlider) {
 }
 ```
