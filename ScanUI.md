@@ -256,8 +256,108 @@ override func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath:
 
 ### 4. 実行
 
+- ビルドして実行すると、以下のような画面が表示されます。
+
+![scan_table_view](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/scan_table_view.png)
 
 
+## 接続
+
+- セルをタップして、選択されたデバイスに接続できるようにします。
+- didSelectRowAtIndexPath関数をoverrideします。
+- MaBeeeDeviceを取得して、stateがDisconnectedの場合は接続、それ以外は切断します。
+
+**Objctive-C**
+
+```objc
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
+  [tableView deselectRowAtIndexPath:indexPath animated:YES];
+  MaBeeeDevice *device = self.devices[indexPath.row];
+  switch (device.state) {
+    case MaBeeeDeviceStateDisconnected:
+      [MaBeeeApp.instance connect:device];
+      break;
+    case MaBeeeDeviceStateConnecting:
+      [MaBeeeApp.instance disconnect:device];
+      break;
+    case MaBeeeDeviceStateConnected:
+      [MaBeeeApp.instance disconnect:device];
+      break;
+  }
+}
+```
+
+**Swift**
+
+```swift
+override func tableView(tableView: UITableView, didSelectRowAtIndexPath indexPath: NSIndexPath) {
+  tableView.deselectRowAtIndexPath(indexPath, animated: true)
+  if let device = maBeeeDevices?[indexPath.row] {
+    switch (device.state) {
+    case .Disconnected:
+      MaBeeeApp.instance().connect(device)
+    case .Connecting:
+      MaBeeeApp.instance().disconnect(device)
+    case .Connected:
+      MaBeeeApp.instance().disconnect(device)
+    }
+  }
+}
+```
+
+## 仕上げ・通知の設定
+
+- この状態でも動作しますが、接続の状態をすぐに反映するために、通知を受け取ってテーブルビューを更新するようにします。
+- viewDidAppearでaddObserver、viewWillDisappearでremoveObserverを呼びます。
+- この例では通知を受けた場合、無条件にテーブルビューをリロードしています。
+
+**Objective-C**
+
+```
+- (void)viewDidAppear:(BOOL)animated {
+  [super viewDidAppear:animated];
+  [MaBeeeApp.instance addObserver:self selector:@selector(receiveNotification:)];
+  [MaBeeeApp.instance startScan:^(NSArray<MaBeeeDevice *> *devices) {
+    NSLog(@"%@", devices);
+    self.devices = devices;
+    [self.tableView reloadData];
+  }];
+}
+
+- (void)viewWillDisappear:(BOOL)animated {
+  [super viewWillDisappear:animated];
+  [MaBeeeApp.instance removeObserver:self];
+  [MaBeeeApp.instance stopScan];
+}
+
+- (void)receiveNotification:(NSNotification *)notification {
+  [self.tableView reloadData];
+}
+```
+
+**Swift**
+
+```swift
+override func viewDidAppear(animated: Bool) {
+  super.viewDidAppear(animated)
+  MaBeeeApp.instance().addObserver(self, selector: #selector(receiveNotification(_:)))
+  MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]!) in
+    print(devices)
+    self.maBeeeDevices = devices
+    self.tableView.reloadData()
+  })
+}
+
+override func viewWillDisappear(animated: Bool) {
+  super.viewDidAppear(animated)
+  MaBeeeApp.instance().removeObserver(self)
+  MaBeeeApp.instance().stopScan()
+}
+
+func receiveNotification(notification: NSNotification) {
+  self.tableView.reloadData()
+}
+```
 
 
 
