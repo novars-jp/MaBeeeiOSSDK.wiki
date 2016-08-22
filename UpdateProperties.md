@@ -194,7 +194,7 @@ func receiveNotification(notification: NSNotification) {
 
 ## 通知の受信、プロパティの取得、画面表示
 
-#### appendLine
+### appendLine
 
 - TextViewに行を追加する簡単なappendLine関数を用意します。
 
@@ -214,7 +214,7 @@ func appendLine(line: String) {
 }
 ```
 
-#### receiveNotification
+### receiveNotification
 
 - MaBeeeAppからの通知を受けるように設定した、receiveNotification関数で値の取得・表示を行ないます。
 - ややソース見づらいかもしれませんが、以下の処理を行ないます。
