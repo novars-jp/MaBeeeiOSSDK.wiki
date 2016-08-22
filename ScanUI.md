@@ -119,40 +119,48 @@ func doneButtonPressed() {
 ```objc
 - (void)viewDidAppear:(BOOL)animated {
   [super viewDidAppear:animated];
-  [MaBeeeApp.instance addObserver:self selector:@selector(receiveNotification:)];
   [MaBeeeApp.instance startScan:^(NSArray<MaBeeeDevice *> *devices) {
-    self.devices = devices;
-    [self.tableView reloadData];
+    NSLog(@"%@", devices);
   }];
 }
 
 - (void)viewWillDisappear:(BOOL)animated {
   [super viewWillDisappear:animated];
-  [MaBeeeApp.instance removeObserver:self];
   [MaBeeeApp.instance stopScan];
 }
-
-```swift
-  override func viewDidAppear(animated: Bool) {
-    super.viewDidAppear(animated)
-    MaBeeeApp.instance().addObserver(self, selector: #selector(receiveNotification(_:)))
-    MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]!) in
-      self.maBeeeDevices = devices
-      self.tableView.reloadData()
-    })
-  }
-
-  override func viewWillDisappear(animated: Bool) {
-    super.viewDidAppear(animated)
-    MaBeeeApp.instance().removeObserver(self)
-    MaBeeeApp.instance().stopScan()
-  }
 ```
 
-[<MaBeeeDevice: 0x155b8240>, <MaBeeeDevice: 0x156b4b20>]
+**Swift**
 
+```swift
+override func viewDidAppear(animated: Bool) {
+  super.viewDidAppear(animated)
+  MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]!) in
+    print(devices)
+  })
+}
+
+override func viewWillDisappear(animated: Bool) {
+  super.viewDidAppear(animated)
+  MaBeeeApp.instance().stopScan()
+}
+```
+
+### 実行
+
+- この状態でビルド、実行してみます。
+- iOSのBluetoothが有効になっているか確認してください。
+- MaBeeeをセットしたおもちゃ等の電源がONになっているか確認してください。
+- Scanボタンを押すと、作成したScanTableViewControllerが表示されます。
+- コンソールに以下のようなログが出力されます。この例では2台スキャンにヒットしています。
+
+```
+// Objective-C
 2016-08-22 16:58:28.653 ScanUI[2674:549912] (
     "<MaBeeeDevice: 0x16d483d0>",
     "<MaBeeeDevice: 0x16e5ba80>",
-    "<MaBeeeDevice: 0x16d50ab0>"
 )
+
+// Swift
+[<MaBeeeDevice: 0x155b8240>, <MaBeeeDevice: 0x156b4b20>]
+```
