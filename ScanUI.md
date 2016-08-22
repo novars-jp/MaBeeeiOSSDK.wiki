@@ -211,12 +211,12 @@ MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]!) in
 })
 ```
 
-### セルの表示
+### 3. セルの表示
 
 - numberOfRowsInSection, cellForRowAtIndexPathの2つの関数をoverrideします。
 - numberOfRowsInSectionでは、保持しているMaBeeeDeviceの配列の要素数を返します。
 - cellForRowAtIndexPathでは、MaBeeeDeviceを取得して、name, rssi, stateを整形してセルに表示しています。
-- stateを文字列にするために[stateString]()という関数を準備しました。
+- stateを文字列にするために[stateString](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/ScanUI#statestring%E9%96%A2%E6%95%B0)という関数を準備しました。
 
 **Objective-C**
 
@@ -253,6 +253,9 @@ override func tableView(tableView: UITableView, cellForRowAtIndexPath indexPath:
   return cell;
 }
 ```
+
+### 4. 実行
+
 
 
 
