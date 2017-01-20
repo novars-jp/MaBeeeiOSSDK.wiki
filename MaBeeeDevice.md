@@ -319,6 +319,7 @@ enum MaBeeeDeviceState : Int {
     case Reset
     case Continue
 }
+```
 
 #### MaBeeeDeviceDisconnectModeReset, Reset
 - Bluetooth接続が切断すると、MaBeee本体のPWM Dutyが0になります。
