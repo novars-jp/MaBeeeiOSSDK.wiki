@@ -301,8 +301,28 @@ enum MaBeeeDeviceState : Int {
 - 接続している状態です。
 
 
-## 
-typedef NS_ENUM(NSInteger, MaBeeeDeviceDisconnectMode) {
+## MaBeeeDisconnectMode
+
+Bluetooth接続が切断した後のMaBeeeの挙動を表すEnumです。
+
+#### Objctive-C
+``` objc
+typedef enum {
   MaBeeeDeviceDisconnectModeReset,
   MaBeeeDeviceDisconnectModeContinue
-};
+} MaBeeeDeviceDisconnectMode;
+```
+
+#### Swift
+``` swift
+enum MaBeeeDeviceState : Int {
+    case Reset
+    case Continue
+}
+
+#### MaBeeeDeviceDisconnectModeReset, Reset
+- Bluetooth接続が切断すると、MaBeee本体のPWM Dutyが0になります。
+
+#### MaBeeeDeviceDisconnectModeContinue, Continue
+- Bluetooth接続が切断しても、MaBeee本体のPWM Dutyは接続中の値のままとなります。
+
