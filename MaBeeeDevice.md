@@ -214,6 +214,27 @@ var pwmDuty: Int32
 - 設定した値がMaBeeeに設定されます。
 - MaBeeeからの取得は行ないません。設定した値が取得できます。
 
+
+---
+
+### diconnectMode
+
+Bluetooth接続が切断したときにMaBeeeのPWM Dutyの値をどうするかを設定します。
+
+#### Objective-C
+
+```objc
+@property (nonatomic) MaBeeeDeviceDisconnectMode disconnectMode;
+```
+
+#### Swift
+
+```swift
+var disconnectMode: MaBeeeDeviceDisconnectMod { get }
+```
+
+値の詳細についてはMaBeeeDeviceDisconnectModeを参照してください。
+
 ---
 
 ## プロパティの更新要求
