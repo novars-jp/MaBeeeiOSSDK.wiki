@@ -299,3 +299,10 @@ enum MaBeeeDeviceState : Int {
 
 #### MaBeeeDeviceStateConnected, Connected
 - 接続している状態です。
+
+
+## 
+typedef NS_ENUM(NSInteger, MaBeeeDeviceDisconnectMode) {
+  MaBeeeDeviceDisconnectModeReset,
+  MaBeeeDeviceDisconnectModeContinue
+};
