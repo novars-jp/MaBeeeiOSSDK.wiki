@@ -210,7 +210,8 @@ MaBeeeの出力の値です。
 var pwmDuty: Int32
 ```
 
-- 初期値0です。切断すると自動的に0になります。
+- 初期値0です。
+- disconnectModeで切断後の挙動を設定できます。
 - 設定した値がMaBeeeに設定されます。
 - MaBeeeからの取得は行ないません。設定した値が取得できます。
 
@@ -233,7 +234,7 @@ Bluetooth接続が切断したときにMaBeeeのPWM Dutyの値をどうするか
 var disconnectMode: MaBeeeDeviceDisconnectMod { get }
 ```
 
-値の詳細についてはMaBeeeDeviceDisconnectModeを参照してください。
+値の詳細については[MaBeeeDeviceDisconnectMode](#mabeeedevicedisconnectmode)を参照してください。
 
 ---
 
