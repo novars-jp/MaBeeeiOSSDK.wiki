@@ -323,7 +323,7 @@ enum MaBeeeDeviceState : Int {
 - 接続している状態です。
 
 
-## MaBeeeDisconnectMode
+## MaBeeeDeviceDisconnectMode
 
 Bluetooth接続が切断した後のMaBeeeの挙動を表すEnumです。
 
@@ -337,7 +337,7 @@ typedef enum {
 
 #### Swift
 ``` swift
-enum MaBeeeDeviceState : Int {
+enum MaBeeeDeviceDisconnectMode : Int {
     case Reset
     case Continue
 }
