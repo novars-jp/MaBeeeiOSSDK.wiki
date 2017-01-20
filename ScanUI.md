@@ -135,7 +135,7 @@ func doneButtonPressed() {
 ```swift
 override func viewDidAppear(animated: Bool) {
   super.viewDidAppear(animated)
-  MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]!) in
+  MaBeeeApp.instance().startScan({(devices: [MaBeeeDevice]?) in
     print(devices)
   })
 }
