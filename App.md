@@ -9,9 +9,9 @@
 
 ## 概要
 
-MaBeeeAppクラスはこのSDKの中心となるクラスです。
+jp.novars.mabeee.AppクラスはこのSDKの中心となるクラスです。
 このクラスには以下のような機能があります。
-- iOSデバイスのBluetoothの管理 ([CoreBluetooth/CBCentralManager](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBCentralManager_Class/)の保持・管理)
+- AndroidデバイスのBluetoothの管理 ([CoreBluetooth/CBCentralManager](https://developer.apple.com/library/ios/documentation/CoreBluetooth/Reference/CBCentralManager_Class/)の保持・管理)
 - MaBeeeのスキャン・接続
 - MaBeeeDeviceオブジェクトの生成・管理
 - MaBeeeDeviceおよびBluetoothの状態などの通知
