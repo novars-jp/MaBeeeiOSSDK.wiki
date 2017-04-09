@@ -6,6 +6,8 @@
 
 ## ライブラリのインポート
 
+- [このサンプルでは使っていませんが、CocoaPodsでもインポートできるようになりました!](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88)
+
 - Embedded BinariesにMaBeee.frameworkをドラッグドロップして追加します。
 
 ![Embedded Binaries](https://github.com/novars-jp/MaBeeeiOSSDK/wiki/images/embedded_binaries.png)
